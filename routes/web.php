@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PropertyCatalogController;
 use App\Http\Controllers\PropertyInquiryController;
+use App\Http\Controllers\PropertyInquiryIndexController;
 use App\Http\Controllers\PropertyManagementController;
 use App\Http\Controllers\PropertyShowController;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,8 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/imoveis/{property:slug}', [PropertyManagementController::class, 'destroy'])->name('properties.destroy');
     Route::delete('/imoveis/{property:slug}/fotos/{image}', [PropertyManagementController::class, 'destroyImage'])
         ->name('properties.images.destroy');
+    Route::get('/solicitacoes-visita', PropertyInquiryIndexController::class)
+    ->name('inquiries.index');
 });
 
 Route::get('/imoveis/{property:slug}', PropertyShowController::class)->name('properties.show');

@@ -34,7 +34,7 @@
         </p>
 
         <p class="fs-5 fw-bold text-primary mb-3">
-            {{ number_format((float) $property->price, 2, ',', '.') }}
+            {{ number_format((float) $property->price, 2, ',', '.') }} MT
             @if ($property->listing_type === 'rent')
                 <span class="fs-6 fw-normal text-muted">/ mês</span>
             @endif

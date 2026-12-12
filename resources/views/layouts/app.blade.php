@@ -5,15 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Portal de Imóveis')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-dark bg-dark mb-4">
+    <nav class="navbar navbar-dark bg-primary mb-4">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('properties.index') }}">Portal de Imóveis</a>
+            <a class="navbar-brand fw-semibold d-inline-flex align-items-center gap-2" href="{{ route('properties.index') }}">
+                <i class="bi bi-building" aria-hidden="true"></i>
+                <span>PlaceFy</span>
+            </a>
+            
             <div class="d-flex align-items-center gap-2">
                 @auth
-                    <a href="{{ route('properties.create') }}" class="btn btn-outline-light btn-sm">
+                    <a href="{{ route('properties.create') }}" class="btn btn-light btn-sm">
                         + Cadastrar Imóvel
+                    </a>
+
+                    <a href="{{ route('inquiries.index') }}" class="btn btn-light btn-sm">
+                        Solicitações de Visita
                     </a>
 
                     <form method="POST" action="{{ route('logout') }}" class="m-0">
@@ -23,7 +32,7 @@
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">
+                    <a href="{{ route('login') }}" class="btn btn-light btn-sm">
                         Entrar
                     </a>
                 @endauth
@@ -42,9 +51,10 @@
         @yield('content')
     </main>
 
-    <footer class="bg-white border-top py-3 text-center text-muted small">
-        <div class="container">
-            Portal de Imóveis • Desenvolvido com Laravel 13 & Bootstrap
+    <footer class="bg-primary text-white py-3 mt-5">
+        <div class="container d-flex flex-wrap justify-content-center align-items-center gap-1">
+            <span class="small">&copy; 2026 PlaceFy.</span>
+            <span class="small">Todos os direitos reservados.</span>
         </div>
     </footer>
 

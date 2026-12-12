@@ -58,7 +58,7 @@
                 <div class="text-md-end">
                     <span class="text-muted small d-block">Valor</span>
                     <span class="fs-3 fw-bold text-primary">
-                        {{ number_format((float) $property->price, 2, ',', '.') }}
+                        {{ number_format((float) $property->price, 2, ',', '.') }} MT
                     </span>
                     @if ($property->listing_type === 'rent')
                         <span class="text-muted">/ mês</span>
@@ -120,106 +120,108 @@
         </div>
     </div>
 
-    <div class="card shadow-sm mb-5">
-        <div class="card-body p-4">
-            <h2 class="h4 mb-1">Tenho Interesse / Agendar Visita</h2>
-            <p class="text-muted small mb-4">
-                Preencha seus dados para falar sobre este imóvel ou sugerir uma data de visita.
-            </p>
+    @guest
+        <div class="card shadow-sm mb-5">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-1">Tenho Interesse / Agendar Visita</h2>
+                <p class="text-muted small mb-4">
+                    Preencha seus dados para falar sobre este imóvel ou sugerir uma data de visita.
+                </p>
 
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    <strong>Verifique os campos do formulário de contato:</strong>
-                    <ul class="mb-0 mt-2">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            <form method="POST" action="{{ route('properties.inquiries.store', $property) }}">
-                @csrf
-
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label for="inquiry_name" class="form-label">Seu nome *</label>
-                        <input
-                            type="text"
-                            id="inquiry_name"
-                            name="name"
-                            value="{{ old('name') }}"
-                            class="form-control @error('name') is-invalid @enderror"
-                        >
-                        @error('name')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <strong>Verifique os campos do formulário de contato:</strong>
+                        <ul class="mb-0 mt-2">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
+                @endif
 
-                    <div class="col-md-6">
-                        <label for="inquiry_email" class="form-label">E-mail *</label>
-                        <input
-                            type="email"
-                            id="inquiry_email"
-                            name="email"
-                            value="{{ old('email') }}"
-                            class="form-control @error('email') is-invalid @enderror"
-                        >
-                        @error('email')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+                <form method="POST" action="{{ route('properties.inquiries.store', $property) }}">
+                    @csrf
 
-                    <div class="col-md-6">
-                        <label for="inquiry_phone" class="form-label">Telefone / WhatsApp</label>
-                        <input
-                            type="text"
-                            id="inquiry_phone"
-                            name="phone"
-                            value="{{ old('phone') }}"
-                            class="form-control @error('phone') is-invalid @enderror"
-                        >
-                        @error('phone')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="inquiry_name" class="form-label">Seu nome *</label>
+                            <input
+                                type="text"
+                                id="inquiry_name"
+                                name="name"
+                                value="{{ old('name') }}"
+                                class="form-control @error('name') is-invalid @enderror"
+                            >
+                            @error('name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                    <div class="col-md-6">
-                        <label for="preferred_visit_date" class="form-label">Data preferencial para visita</label>
-                        <input
-                            type="date"
-                            id="preferred_visit_date"
-                            name="preferred_visit_date"
-                            min="{{ now()->toDateString() }}"
-                            value="{{ old('preferred_visit_date') }}"
-                            class="form-control @error('preferred_visit_date') is-invalid @enderror"
-                        >
-                        @error('preferred_visit_date')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+                        <div class="col-md-6">
+                            <label for="inquiry_email" class="form-label">E-mail *</label>
+                            <input
+                                type="email"
+                                id="inquiry_email"
+                                name="email"
+                                value="{{ old('email') }}"
+                                class="form-control @error('email') is-invalid @enderror"
+                            >
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                    <div class="col-12">
-                        <label for="inquiry_message" class="form-label">Mensagem *</label>
-                        <textarea
-                            id="inquiry_message"
-                            name="message"
-                            rows="3"
-                            class="form-control @error('message') is-invalid @enderror"
-                            placeholder="Ex.: Gostaria de visitar no período da tarde ou saber mais detalhes sobre o imóvel."
-                        >{{ old('message') }}</textarea>
-                        @error('message')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+                        <div class="col-md-6">
+                            <label for="inquiry_phone" class="form-label">Telefone / WhatsApp</label>
+                            <input
+                                type="text"
+                                id="inquiry_phone"
+                                name="phone"
+                                value="{{ old('phone') }}"
+                                class="form-control @error('phone') is-invalid @enderror"
+                            >
+                            @error('phone')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                    <div class="col-12">
-                        <button type="submit" class="btn btn-primary">Enviar Solicitação</button>
+                        <div class="col-md-6">
+                            <label for="preferred_visit_date" class="form-label">Data preferencial para visita</label>
+                            <input
+                                type="date"
+                                id="preferred_visit_date"
+                                name="preferred_visit_date"
+                                min="{{ now()->toDateString() }}"
+                                value="{{ old('preferred_visit_date') }}"
+                                class="form-control @error('preferred_visit_date') is-invalid @enderror"
+                            >
+                            @error('preferred_visit_date')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-12">
+                            <label for="inquiry_message" class="form-label">Mensagem *</label>
+                            <textarea
+                                id="inquiry_message"
+                                name="message"
+                                rows="3"
+                                class="form-control @error('message') is-invalid @enderror"
+                                placeholder="Ex.: Gostaria de visitar no período da tarde ou saber mais detalhes sobre o imóvel."
+                            >{{ old('message') }}</textarea>
+                            @error('message')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Enviar Solicitação</button>
+                        </div>
                     </div>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
-    </div>
+    @endguest
 
     @if ($relatedProperties->isNotEmpty())
         <section class="mb-4">
