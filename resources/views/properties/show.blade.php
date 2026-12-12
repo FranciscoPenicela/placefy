@@ -8,23 +8,25 @@
             ← Voltar para a listagem
         </a>
 
-        <div class="d-flex gap-2">
-            <a href="{{ route('properties.edit', $property) }}" class="btn btn-warning btn-sm">
-                Editar
-            </a>
+        @auth
+            <div class="d-flex gap-2">
+                <a href="{{ route('properties.edit', $property) }}" class="btn btn-warning btn-sm">
+                    Editar
+                </a>
 
-            <form
-                method="POST"
-                action="{{ route('properties.destroy', $property) }}"
-                onsubmit="return confirm('Tem certeza de que deseja excluir este imóvel?');"
-            >
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="btn btn-danger btn-sm">
-                    Excluir
-                </button>
-            </form>
-        </div>
+                <form
+                    method="POST"
+                    action="{{ route('properties.destroy', $property) }}"
+                    onsubmit="return confirm('Tem certeza de que deseja excluir este imóvel?');"
+                >
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        Excluir
+                    </button>
+                </form>
+            </div>
+        @endauth
     </div>
 
     <div class="card shadow-sm mb-5">

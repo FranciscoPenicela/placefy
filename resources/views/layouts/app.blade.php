@@ -10,9 +10,24 @@
     <nav class="navbar navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand" href="{{ route('properties.index') }}">Portal de Imóveis</a>
-            <a href="{{ route('properties.create') }}" class="btn btn-outline-light btn-sm">
-                + Cadastrar Imóvel
-            </a>
+            <div class="d-flex align-items-center gap-2">
+                @auth
+                    <a href="{{ route('properties.create') }}" class="btn btn-outline-light btn-sm">
+                        + Cadastrar Imóvel
+                    </a>
+
+                    <form method="POST" action="{{ route('logout') }}" class="m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-light btn-sm">
+                            Sair
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">
+                        Entrar
+                    </a>
+                @endauth
+            </div>
         </div>
     </nav>
 
